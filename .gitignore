@@ -1,0 +1,24 @@
+# code only: everything is ignored except source files, the README and one screenshot
+*
+!*/
+!README.md
+!.gitignore
+!docs/screenshots.jpg
+!prototypes/特效小样/index.html
+!tools/*.py
+!tools/*.gd
+!video/src/**
+!video/capture/*.mjs
+!video/tools/*
+!video/tools_subs.py
+!video/package.json
+!video/tsconfig.json
+!video/vo_lines.json
+!video/props-nobgm.json
+!video/docs/*.md
+# never: dependencies, raw dumps, outputs
+node_modules/
+data/
+video/capture/takes/
+video/capture/site/
+video/out/
