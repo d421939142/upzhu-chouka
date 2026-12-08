@@ -1037,15 +1037,11 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeOut = p => 1 - Math.pow(1 - p, 3), easeIn = p => p * p * p, easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 const lerp = (a, b, p) => a + (b - a) * p, rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-// the language: ?lang=ja in the address, else the last one chosen, else the browser's
+// the language: ?lang= in the address, else the last one chosen, else Simplified Chinese
 function detectLang() {
   const q = new URLSearchParams(location.search).get('lang'); if (q && I18N[q]) return q;
   const saved = store.get('gacha-lang'); if (saved && I18N[saved]) return saved;
-  for (const l of navigator.languages || [navigator.language || '']) {
-    const s = String(l).toLowerCase();
-    if (/^zh-(tw|hk|mo)|hant/.test(s)) return 'zht'; if (s.startsWith('zh')) return 'zh'; if (s.startsWith('ja')) return 'ja'; if (s.startsWith('en')) return 'en';
-  }
-  return 'en';
+  return 'zh';   // Chinese-first product; other languages are opted into via the globe
 }
 let lang = detectLang(), SANS = '"Noto Sans SC","PingFang SC",sans-serif', SERIF = '"Noto Serif SC","Songti SC",serif';
 function t(key, ...a) { const v = I18N[lang][key] ?? I18N.zh[key]; return typeof v === 'function' ? v(...a) : v; }
